@@ -20,10 +20,11 @@ This document assesses the potential risks associated with the deployment and us
 
 **Mitigations:**
 
-- AES-256 encryption is applied to all PII at rest.
+- AES-256 encryption is applied to all PII at rest in the server database.
 - Role-based access control enforces scope limits at four levels: own, station, region, and national.
 - Audit logging captures all data access events, including the identity of the accessor, the timestamp, and the specific records viewed or modified.
 - Data retention policies are configurable per deployment, allowing administering agencies to comply with local data protection regulations.
+- **Known limitation:** The offline PWA cache (IndexedDB) stores non-PII operational data in unencrypted form to enable offline access on low-powered devices. PII fields that are encrypted at the server level remain encrypted in transit. Deploying agencies should evaluate whether browser-level encryption (e.g., via the Web Crypto API) is required for their threat model and enable device-level encryption (full-disk encryption) on all issued devices.
 
 ---
 
