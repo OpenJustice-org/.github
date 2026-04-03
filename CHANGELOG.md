@@ -10,20 +10,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Unit tests for server: auth, audit, encryption, hashing, permissions guard, cases, persons, evidence (122 tests)
-- Unit tests for client: auth context, offline storage, sync service (23 tests)
-- Vitest testing framework for client with React Testing Library
+- Unit tests for server: auth, audit, encryption, hashing, permissions guard, cases, persons, evidence (122 tests across 9 suites)
+- Unit tests for client: auth context, offline storage, sync service (23 tests across 3 suites)
+- Vitest testing framework for client with React Testing Library and jsdom
 - Test scripts in both client and server CI pipelines
-- Secrets management guidance in production deployment docs
-- IndexedDB offline cache limitation documented in DO_NO_HARM.md
+- Secrets management best practices section in production deployment guide
+- Architecture diagram in docs/assets/architecture/
 
 ### Fixed
-- Offline storage entity type-to-store mapping bug (singular types like 'case' were not mapping to plural store names like 'cases')
-- Removed debug `console.log(user)` leftover in sidebar component
+- Offline storage `cacheEntity` / `getCachedEntity` store name mapping -- singular entity types were not resolving to plural store names. Added `TYPE_TO_STORE` lookup map.
+- Removed debug `console.log(user)` in sidebar component
 
 ### Changed
-- Replaced template README in client (create-next-app boilerplate) with project-specific documentation
-- Replaced template README in server (NestJS boilerplate) with project-specific documentation
+- Replaced template README in client and server with project-specific documentation
+- Consolidated all DPG governance docs into .github repo; root and sub-repo copies replaced with symlinks
+- Updated DO_NO_HARM.md to document IndexedDB offline cache encryption limitation
+- Updated testing.md, project-structure.md, and changelog appendix to reflect actual state
+- Updated CI pipelines to run tests
+- Rewrote .github org profile README
 
 ---
 
